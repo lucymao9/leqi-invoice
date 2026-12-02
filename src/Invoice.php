@@ -328,6 +328,7 @@ class Invoice
                 'skrxm' => $v['cashier_name'] ?? '',//收款人姓名
                 'fhrxm' => $v['reviewer_name'] ?? '',//复核人姓名
                 'fpkjfsDm' => $v['invoice_method'] ?? 5,//发票开具方式代码
+                'lqkpmsDm' => $v['invoice_mode'] ?? '07',//乐企开票模式代码,07乐企自用自主开票
                 'fpmxList' => [
                     [
                         'mxxh' => $v['serial_no'],//明细序号
@@ -415,6 +416,8 @@ class Invoice
             'hzcxje' => round($params['red_invoice_amount'] - $params['red_invoice_amount_tax'], 2),//红字冲销金额
             'hzcxse' => $params['red_invoice_amount_tax'],//红字冲销税额
             'chyyDm' => $params['red_invoice_reason_code'],//红字发票冲红原因代码
+            'fpkjfsDm' => $params['invoice_method'] ?? 5,//发票开具方式代码
+            'lqkpmsDm' => $params['invoice_mode'] ?? '07',//乐企开票模式代码,07乐企自用自主开票
             'hzqrdmxList' => [
                 [
                     'lzmxxh' => $params['blue_invoice_serial_no'],//蓝字发票明细序号
